@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả Chẩn đoán - Hệ thống Chẩn đoán U não AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <main class="main-content">
+      <div class="result-card">
+        <div class="result-header">
+          <h2>📊 Kết quả Chẩn đoán</h2>
+          <p class="card-description">Kết quả phân tích hình ảnh MRI của bạn</p>
+        </div>
+        
+        <div class="result-content">
+          <div class="result-image-wrapper">
+            <img src="{{ url_for('uploaded_file', filename=image) }}" alt="MRI Scan" class="result-image">
+            <div class="image-label">Hình ảnh MRI đã phân tích</div>
+          </div>
+          
+          <div class="result-info">
+            <div class="result-declaration {{ 'result-positive' if 'Có khối u' in prediction else 'result-negative' }}">
+              <div class="result-icon">
+                {{ '⚠️' if 'Có khối u' in prediction else '✅' }}
+              </div>
+              <div class="result-text">
+                <span class="result-label">Kết quả:</span>
+                <span class="result-value">{{ prediction }}</span>
+              </div>
+            </div>
+            
+            {% if 'Có khối u' in prediction %}
+            <div class="result-warning">
+              <h3>⚠️ Lưu ý quan trọng</h3>
+              <p>Kết quả cho thấy có dấu hiệu khối u. Vui lòng:</p>
+              <ul>
+                <li>Tham khảo ý kiến bác sĩ chuyên khoa ngay lập tức</li>
+                <li>Thực hiện các xét nghiệm chuyên sâu theo chỉ định</li>
+                <li>Kết quả này chỉ mang tính chất tham khảo</li>
+              </ul>
+            </div>
+            {% else %}
+            <div class="result-success">
+              <h3>✅ Thông tin</h3>
+              <p>Kết quả cho thấy không phát hiện khối u trong hình ảnh MRI này.</p>
+              <p>Tuy nhiên, bạn vẫn nên tham khảo ý kiến bác sĩ để được chẩn đoán chính xác nhất.</p>
+            </div>
+            {% endif %}
+            
+            <div class="result-actions">
+              <a href="/" class="action-btn primary">🔄 Chẩn đoán hình ảnh mới</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Hệ thống Chẩn đoán U não AI. Sử dụng công nghệ Deep Learning.</p>
+      <p class="disclaimer">⚠️ Lưu ý: Kết quả chỉ mang tính chất tham khảo. Vui lòng tham khảo ý kiến bác sĩ chuyên khoa.</p>
+    </footer>
+  </div>
+</body>
+</html>
+

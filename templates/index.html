@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống Chẩn đoán U não AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">
+          <h1>Hệ thống Chẩn đoán U não</h1>
+          <p class="subtitle">Trí tuệ nhân tạo hỗ trợ y tế</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="upload-card">
+        <div class="card-header">
+          <h2>📤 Tải lên hình ảnh MRI</h2>
+          <p class="card-description">Vui lòng chọn hình ảnh MRI não để phân tích và chẩn đoán</p>
+        </div>
+
+        <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form" id="uploadForm">
+          <div class="file-input-wrapper">
+            <input type="file" name="file" id="fileInput" accept="image/*" required>
+            <label for="fileInput" class="file-label">
+              <div class="file-icon">📁</div>
+              <div class="file-text">
+                <span class="file-text-main">Chọn hình ảnh</span>
+                <span class="file-text-sub">JPG, PNG hoặc GIF (tối đa 10MB)</span>
+              </div>
+            </label>
+            <div class="file-name" id="fileName"></div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">🔍 Phân tích & Chẩn đoán</span>
+            <span class="btn-loading" id="btnLoading">Đang xử lý...</span>
+          </button>
+        </form>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <p>© 2024 Hệ thống Chẩn đoán U não AI. Sử dụng công nghệ Deep Learning.</p>
+      <p class="disclaimer">⚠️ Lưu ý: Kết quả chỉ mang tính chất tham khảo. Vui lòng tham khảo ý kiến bác sĩ chuyên khoa.</p>
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const uploadForm = document.getElementById('uploadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnLoading = document.getElementById('btnLoading');
+    const btnText = submitBtn.querySelector('.btn-text');
+
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        fileName.textContent = `📎 ${file.name}`;
+        fileName.style.display = 'block';
+      } else {
+        fileName.style.display = 'none';
+      }
+    });
+
+    uploadForm.addEventListener('submit', function(e) {
+      if (!fileInput.files[0]) {
+        e.preventDefault();
+        alert('Vui lòng chọn một hình ảnh trước khi gửi!');
+        return;
+      }
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline-block';
+      submitBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
